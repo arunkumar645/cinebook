@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parking Reservation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: rgb(0,0,0);
+      text-align: center;
+      padding: 20px;
+    }
+    .container {
+      display: inline-block;
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .parking-slot {
+      padding: 10px;
+      background-color: #e0e0e0;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      text-align: center;
+    }
+    .parking-slot.selected {
+      background-color: #4caf50;
+      color: #fff;
+    }
+    .button {
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+      text-decoration: none;
+      margin-top: 20px;
+    }
+    .button:hover {
+      background-color: #45a049;
+    }
+    label {
+      font-size: 16px;
+      font-weight: bold;
+      display: block;
+      margin-bottom: 10px;
+    }
+    .instructions {
+      font-size: 14px;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Parking Reservation</h2>
+    <p class="instructions">Select a parking slot below. Click on a slot to select or deselect it.</p>
+
+    <!-- Parking Grid -->
+    <div class="grid-container">
+      <div class="parking-slot" onclick="toggleSelection(this)" data-type="2-wheeler" data-fare="15">Slot 1 (2-Wheeler) - ₹15</div>
+      <div class="parking-slot" onclick="toggleSelection(this)" data-type="2-wheeler" data-fare="15">Slot 2 (2-Wheeler) - ₹15</div>
+      <div class="parking-slot" onclick="toggleSelection(this)" data-type="2-wheeler" data-fare="15">Slot 3 (2-Wheeler) - ₹15</div>
+      <div class="parking-slot" onclick="toggleSelection(this)" data-type="2-wheeler" data-fare="15">Slot 4 (2-Wheeler) - ₹15</div>
+
+      <div class="parking-slot" onclick="toggleSelection(this)" data-type="4-wheeler" data-fare="30">Slot 1 (4-Wheeler) - ₹30</div>
+      <div class="parking-slot" onclick="toggleSelection(this)" data-type="4-wheeler" data-fare="30">Slot 2 (4-Wheeler) - ₹30</div>
+      <div class="parking-slot" onclick="toggleSelection(this)" data-type="4-wheeler" data-fare="30">Slot 3 (4-Wheeler) - ₹30</div>
+      <div class="parking-slot" onclick="toggleSelection(this)" data-type="4-wheeler" data-fare="30">Slot 4 (4-Wheeler) - ₹30</div>
+      <!-- Add more slots as needed -->
+    </div>
+
+    <!-- Fare Display -->
+    <p id="selected-fare" style="font-size: 18px; margin-top: 20px;"><strong>Fare: ₹0</strong></p>
+
+    <!-- Reserve Button -->
+    <button class="button" onclick="submitReservation()">Reserve Parking</button>
+  </div>
+
+  <script>
+    let selectedSlot = null;
+
+    // Function to toggle the selection of a parking slot
+    function toggleSelection(element) {
+      // Deselect previously selected slot
+      if (selectedSlot) {
+        selectedSlot.classList.remove('selected');
+      }
+      
+      // Select the clicked slot
+      if (selectedSlot !== element) {
+        element.classList.add('selected');
+        selectedSlot = element;
+
+        // Display the fare for the selected slot
+        const fare = selectedSlot.getAttribute("data-fare");
+        document.getElementById("selected-fare").innerText = `Fare: ₹${fare}`;
+      } else {
+        selectedSlot = null;  // Deselect if clicked again
+        document.getElementById("selected-fare").innerText = "Fare: ₹0";
+      }
+    }
+
+    // Function to handle the reservation submission
+    function submitReservation() {
+      if (!selectedSlot) {
+        alert("Please select a parking slot.");
+        return;
+      }
+
+      const slotType = selectedSlot.getAttribute("data-type");
+      const fare = selectedSlot.getAttribute("data-fare");
+      
+      // Save selected vehicle type and fare in sessionStorage
+      sessionStorage.setItem("selectedVehicle", slotType);
+      sessionStorage.setItem("parkingFare", fare);
+      
+      // Redirect to confirmation page or show a success message
+      alert(`Parking slot reserved for a ${slotType} at ₹${fare}.`);
+      window.location.href = "confirmation.html";  // Change to your confirmation page URL
+    }
+  </script>
+</body>
+</html>

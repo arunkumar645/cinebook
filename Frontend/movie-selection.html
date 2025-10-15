@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movie Selection - CineBook</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      body { 
+        background-color:rgb(0,0,0);
+      }
+      .movie-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px;
+        background-color: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+      .movie-card {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        padding: 20px;
+        text-align: center;
+        background-color: #fff;
+        transition: transform 0.3s ease;
+      }
+      .movie-card:hover {
+        transform: translateY(-10px);
+      }
+      .btn-primary {
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container mt-5">
+      <div class="movie-container">
+        <h3 class="text-center mb-4">Select a Movie</h3>
+        <div class="row">
+          <!-- Movie 1 -->
+          <div class="col-md-4">
+            <div class="movie-card">
+              <img
+                src="https://assets-in.bmscdn.com/iedb/movies/images/mobile/thumbnail/xlarge/amaran-et00388085-1728627184.jpg"
+                alt="Movie 1"
+                class="img-fluid mb-3"
+                style="height: 200px; width: 100%; object-fit: cover"
+              />
+              <h5>Amaran</h5>
+              <p>Genre: Action, Drama, Thriller | Rating: 9.4/10</p>
+              <div class="theater-dropdown">
+                <label for="theater1">Select a Theater:</label>
+                <select id="theater1" class="form-select">
+                  <option value="theater1">Devi Theatre 70 MM</option>
+                  <option value="theater2">Sudarshan Theatre 35MM</option>
+                  <option value="theater3">Sandhya Theatre 35 MM</option>
+                  <option value="theater4">Prasads Multiplex</option>
+                  <option value="theater5">INOX Cinemas</option>
+                </select>
+                <label for="date">Select Date:</label>
+                <input
+                  type="date"
+                  class="form-control mb-3"
+                  id="date"
+                  name="date"
+                  required
+                />
+
+                <label for="time">Select Showtime:</label>
+                <select class="form-control mb-3" id="time">
+                  <option>10:00 AM</option>
+                  <option>12:00 PM</option>
+                  <option>3:00 PM</option>
+                  <option>6:00 PM</option>
+                  <option>9:00 PM</option>
+                </select>
+                <p><strong>Ticket Fare: ₹180</strong></p>
+              </div>
+              <button
+                class="btn btn-primary"
+                onclick="window.location.href='seat-selection.html'"
+              >
+                Select Movie
+              </button>
+            </div>
+          </div>
+
+          <!-- Movie 2 -->
+          <div class="col-md-4">
+            <div class="movie-card">
+              <img
+                src="https://assets.thehansindia.com/h-upload/2024/02/03/1420423-lucky-bhaskar.jpg"
+                alt="Movie 2"
+                class="img-fluid mb-3"
+                style="height: 200px; width: 100%; object-fit: cover"
+              />
+              <h5>Lucky Baskhar</h5>
+              <p>Genre: Crime, Drama, Thriller | Rating: 9.4/10</p>
+              <div class="theater-dropdown">
+                <label for="theater2">Select a Theater:</label>
+                <select id="theater2" class="form-select">
+                  <option value="theater1">Devi Theatre 70 MM</option>
+                  <option value="theater2">Sudarshan Theatre 35MM</option>
+                  <option value="theater3">Sandhya Theatre 35 MM</option>
+                  <option value="theater4">Prasads Multiplex</option>
+                  <option value="theater5">INOX Cinemas</option>
+                </select>
+                <label for="date">Select Date:</label>
+                <input
+                  type="date"
+                  class="form-control mb-3"
+                  id="date"
+                  name="date"
+                  required
+                />
+
+                <label for="time">Select Showtime:</label>
+                <select class="form-control mb-3" id="time">
+                  <option>10:00 AM</option>
+                  <option>12:00 PM</option>
+                  <option>3:00 PM</option>
+                  <option>6:00 PM</option>
+                  <option>9:00 PM</option>
+                </select>
+                <p><strong>Ticket Fare: ₹180</strong></p>
+              </div>
+              <button
+                class="btn btn-primary"
+                onclick="window.location.href='seat-selection.html'"
+              >
+                Select Movie
+              </button>
+            </div>
+          </div>
+
+          <!-- Movie 3 -->
+          <div class="col-md-4">
+            <div class="movie-card">
+              <img
+                src="https://images.filmibeat.com/img/popcorn/movie_posters/ka-20240715142011-23041.jpg"
+                alt="Movie 3"
+                class="img-fluid mb-3"
+                style="height: 200px; width: 100%; object-fit: cover"
+              />
+              <h5>KA</h5>
+              <p>Genre: Drama, Suspense | Rating: 9.0/10</p>
+              <div class="theater-dropdown">
+                <label for="theater2">Select a Theater:</label>
+                <select id="theater2" class="form-select">
+                  <option value="theater1">Devi Theatre 70 MM</option>
+                  <option value="theater2">Sudarshan Theatre 35MM</option>
+                  <option value="theater3">Sandhya Theatre 35 MM</option>
+                  <option value="theater4">Prasads Multiplex</option>
+                  <option value="theater5">INOX Cinemas</option>
+                </select>
+                <label for="date">Select Date:</label>
+                <input
+                  type="date"
+                  class="form-control mb-3"
+                  id="date"
+                  name="date"
+                  required
+                />
+
+                <label for="time">Select Showtime:</label>
+                <select class="form-control mb-3" id="time">
+                  <option>10:00 AM</option>
+                  <option>12:00 PM</option>
+                  <option>3:00 PM</option>
+                  <option>6:00 PM</option>
+                  <option>9:00 PM</option>
+                </select>
+                <p><strong>Ticket Fare: ₹180</strong></p>
+              </div>
+              <button
+                class="btn btn-primary"
+                onclick="window.location.href='seat-selection.html'"
+              >
+                Select Movie
+              </button>
+            </div>
+          </div>
+
+          <!-- Movie 4 -->
+          <div class="col-md-4">
+            <div class="movie-card">
+              <img
+                src="https://m.media-amazon.com/images/M/MV5BYTY4NjM0NmUtY2JmMS00MWQ0LThmNjgtYjkyNzczMTI2Njc0XkEyXkFqcGdeQXVyMTQ3Mzk2MDg4._V1_FMjpg_UX1000_.jpg"
+                alt="Movie 3"
+                class="img-fluid mb-3"
+                style="height: 200px; width: 100%; object-fit: cover"
+              />
+              <h5>Devara Part-1</h5>
+              <p>Genre: Action, Drama, Thriller | Rating: 8.2/10</p>
+              <div class="theater-dropdown">
+                <label for="theater2">Select a Theater:</label>
+                <select id="theater2" class="form-select">
+                  <option value="theater1">Devi Theatre 70 MM</option>
+                  <option value="theater2">Sudarshan Theatre 35MM</option>
+                  <option value="theater3">Sandhya Theatre 35 MM</option>
+                  <option value="theater4">Prasads Multiplex</option>
+                  <option value="theater5">INOX Cinemas</option>
+                </select>
+                <label for="date">Select Date:</label>
+                <input
+                  type="date"
+                  class="form-control mb-3"
+                  id="date"
+                  name="date"
+                  required
+                />
+
+                <label for="time">Select Showtime:</label>
+                <select class="form-control mb-3" id="time">
+                  <option>10:00 AM</option>
+                  <option>12:00 PM</option>
+                  <option>3:00 PM</option>
+                  <option>6:00 PM</option>
+                  <option>9:00 PM</option>
+                </select>
+                <p><strong>Ticket Fare: ₹180</strong></p>
+              </div>
+              <button
+                class="btn btn-primary"
+                onclick="window.location.href='seat-selection.html'"
+              >
+                Select Movie
+              </button>
+            </div>
+          </div>
+          <!-- Movie 5 -->
+          <div class="col-md-4">
+            <div class="movie-card">
+              <img
+                src="https://indiaglitz-media.s3.amazonaws.com/telugu/home/appudo-ippudo-review-4.jpg"
+                alt="Movie 3"
+                class="img-fluid mb-3"
+                style="height: 200px; width: 100%; object-fit: cover"
+              />
+              <h5>Appudo Ippudo Eppudo</h5>
+              <p>Genre: Action, Romance, Thriller | Rating: 7.1/10</p>
+              <div class="theater-dropdown">
+                <label for="theater2">Select a Theater:</label>
+                <select id="theater2" class="form-select">
+                  <option value="theater1">Devi Theatre 70 MM</option>
+                  <option value="theater2">Sudarshan Theatre 35MM</option>
+                  <option value="theater3">Sandhya Theatre 35 MM</option>
+                  <option value="theater4">Prasads Multiplex</option>
+                  <option value="theater5">INOX Cinemas</option>
+                </select>
+                <label for="date">Select Date:</label>
+                <input
+                  type="date"
+                  class="form-control mb-3"
+                  id="date"
+                  name="date"
+                  required
+                />
+
+                <label for="time">Select Showtime:</label>
+                <select class="form-control mb-3" id="time">
+                  <option>10:00 AM</option>
+                  <option>12:00 PM</option>
+                  <option>3:00 PM</option>
+                  <option>6:00 PM</option>
+                  <option>9:00 PM</option>
+                </select>
+                <p><strong>Ticket Fare: ₹180</strong></p>
+              </div>
+              <button
+                class="btn btn-primary"
+                onclick="window.location.href='seat-selection.html'"
+              >
+                Select Movie
+              </button>
+            </div>
+          </div>
+          <!-- Movie 6 -->
+          <div class="col-md-4">
+            <div class="movie-card">
+              <img
+                src="https://image.tmdb.org/t/p/original/3V4kLQg0kSqPLctI5ziYWabAZYF.jpg"
+                alt="Movie 3"
+                class="img-fluid mb-3"
+                style="height: 200px; width: 100%; object-fit: cover"
+              />
+              <h5>Venom: The Last Dance</h5>
+              <p>Genre: Action, Adventure, Sci-Fi | Rating: 8.0/10</p>
+              <div class="theater-dropdown">
+                <label for="theater2">Select a Theater:</label>
+                <select id="theater2" class="form-select">
+                  <option value="theater1">Devi Theatre 70 MM</option>
+                  <option value="theater2">Sudarshan Theatre 35MM</option>
+                  <option value="theater3">Sandhya Theatre 35 MM</option>
+                  <option value="theater4">Prasads Multiplex</option>
+                  <option value="theater5">INOX Cinemas</option>
+                </select>
+                <label for="date">Select Date:</label>
+                <input
+                  type="date"
+                  class="form-control mb-3"
+                  id="date"
+                  name="date"
+                  required
+                />
+
+                <label for="time">Select Showtime:</label>
+                <select class="form-control mb-3" id="time">
+                  <option>10:00 AM</option>
+                  <option>12:00 PM</option>
+                  <option>3:00 PM</option>
+                  <option>6:00 PM</option>
+                  <option>9:00 PM</option>
+                </select>
+                <p><strong>Ticket Fare: ₹180</strong></p>
+              </div>
+              <button
+                class="btn btn-primary"
+                onclick="window.location.href='seat-selection.html'"
+              >
+                Select Movie
+              </button>
+            </div>
+          </div>
+          <!-- Movie 7 -->
+          <div class="col-md-4">
+            <div class="movie-card">
+              <img
+                src="https://cdn.gulte.com/wp-content/uploads/2024/03/412c1edd-99f6-43ff-9a26-dab2f7e6788b-1.jpg"
+                alt="Movie 3"
+                class="img-fluid mb-3"
+                style="height: 200px; width: 100%; object-fit: cover"
+              />
+              <h5>Dhoom Dhaam</h5>
+              <p>Genre: Comedy, Drama, Family, Romantic | Rating: 7.0/10</p>
+              <div class="theater-dropdown">
+                <label for="theater2">Select a Theater:</label>
+                <select id="theater2" class="form-select">
+                  <option value="theater1">Devi Theatre 70 MM</option>
+                  <option value="theater2">Sudarshan Theatre 35MM</option>
+                  <option value="theater3">Sandhya Theatre 35 MM</option>
+                  <option value="theater4">Prasads Multiplex</option>
+                  <option value="theater5">INOX Cinemas</option>
+                </select>
+                <label for="date">Select Date:</label>
+                <input
+                  type="date"
+                  class="form-control mb-3"
+                  id="date"
+                  name="date"
+                  required
+                />
+
+                <label for="time">Select Showtime:</label>
+                <select class="form-control mb-3" id="time">
+                  <option>10:00 AM</option>
+                  <option>12:00 PM</option>
+                  <option>3:00 PM</option>
+                  <option>6:00 PM</option>
+                  <option>9:00 PM</option>
+                </select>
+                <p><strong>Ticket Fare: ₹180</strong></p>
+              </div>
+              <button
+                class="btn btn-primary"
+                onclick="window.location.href='seat-selection.html'"
+              >
+                Select Movie
+              </button>
+            </div>
+          </div>
+          <!-- Movie 8 -->
+          <div class="col-md-4">
+            <div class="movie-card">
+              <img
+                src="https://varnam.my/wp-content/uploads/2024/05/Snapinsta.app_441029846_1000046415025807_8773933204025681850_n_1080-e1714982462836-750x536.jpg"
+                alt="Movie 3"
+                class="img-fluid mb-3"
+                style="height: 200px; width: 100%; object-fit: cover"
+              />
+              <h5>Bloody Beggar</h5>
+              <p>Genre: Comedy, Drama | Rating: 8.1/10</p>
+              <div class="theater-dropdown">
+                <label for="theater2">Select a Theater:</label>
+                <select id="theater2" class="form-select">
+                  <option value="theater1">Devi Theatre 70 MM</option>
+                  <option value="theater2">Sudarshan Theatre 35MM</option>
+                  <option value="theater3">Sandhya Theatre 35 MM</option>
+                  <option value="theater4">Prasads Multiplex</option>
+                  <option value="theater5">INOX Cinemas</option>
+                </select>
+                <label for="date">Select Date:</label>
+                <input
+                  type="date"
+                  class="form-control mb-3"
+                  id="date"
+                  name="date"
+                  required
+                />
+
+                <label for="time">Select Showtime:</label>
+                <select class="form-control mb-3" id="time">
+                  <option>10:00 AM</option>
+                  <option>12:00 PM</option>
+                  <option>3:00 PM</option>
+                  <option>6:00 PM</option>
+                  <option>9:00 PM</option>
+                </select>
+                <p><strong>Ticket Fare: ₹180</strong></p>
+              </div>
+              <button
+                class="btn btn-primary"
+                onclick="window.location.href='seat-selection.html'"
+              >
+                Select Movie
+              </button>
+            </div>
+          </div>
+          <!-- Movie 9 -->
+          <div class="col-md-4">
+            <div class="movie-card">
+              <img
+                src="https://www.telugubulletin.com/wp-content/uploads/2023/10/AadiParvam.jpeg"
+                alt="Movie 3"
+                class="img-fluid mb-3"
+                style="height: 200px; width: 100%; object-fit: cover"
+              />
+              <h5>Adiparvam</h5>
+              <p>Genre: Action, Fantasy, Thriller | Rating: 8.2/10</p>
+              <div class="theater-dropdown">
+                <label for="theater2">Select a Theater:</label>
+                <select id="theater2" class="form-select">
+                  <option value="theater1">Devi Theatre 70 MM</option>
+                  <option value="theater2">Sudarshan Theatre 35MM</option>
+                  <option value="theater3">Sandhya Theatre 35 MM</option>
+                  <option value="theater4">Prasads Multiplex</option>
+                  <option value="theater5">INOX Cinemas</option>
+                </select>
+                <label for="date">Select Date:</label>
+                <input
+                  type="date"
+                  class="form-control mb-3"
+                  id="date"
+                  name="date"
+                  required
+                />
+
+                <label for="time">Select Showtime:</label>
+                <select class="form-control mb-3" id="time">
+                  <option>10:00 AM</option>
+                  <option>12:00 PM</option>
+                  <option>3:00 PM</option>
+                  <option>6:00 PM</option>
+                  <option>9:00 PM</option>
+                </select>
+                <p><strong>Ticket Fare: ₹180</strong></p>
+              </div>
+              <button
+                class="btn btn-primary"
+                onclick="window.location.href='seat-selection.html'"
+              >
+                Select Movie
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Add more movie cards as needed -->
+      </div>
+    </div>
+    
+    </form>
+    <script>
+      // Get today's date and the date 15 days from now
+      const today = new Date();
+      const futureDate = new Date();
+      futureDate.setDate(today.getDate() + 15);
+
+      // Format the dates to YYYY-MM-DD for input fields
+      const todayStr = today.toISOString().split("T")[0];
+      const futureDateStr = futureDate.toISOString().split("T")[0];
+
+      // Get all date input fields and set their min and max values
+      const dateInputs = document.querySelectorAll('input[type="date"]');
+      dateInputs.forEach((input) => {
+        input.setAttribute("min", todayStr);
+        input.setAttribute("max", futureDateStr);
+      });
+      function submitSelection(event) {
+        const selectedDate = document.getElementById("movieDate").value; // Getting the selected date
+
+        if (!selectedDate) {
+          // Check if the date is not selected
+          alert("Please select a movie date.");
+          event.preventDefault(); // Prevent form submission/redirect
+          return; // Stop further execution
+        }
+
+        // If date is selected, allow redirection or form submission
+        // Add any further processing here
+      }
+    </script>
+    
+  </body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Booking Confirmation</title>
+    <style>
+      body {
+        font-family: "Roboto", sans-serif;
+        background-color: rgb(0,0,0);
+        text-align: center;
+        padding: 20px;
+      }
+      .confirmation-box {
+        background-color: #ffffff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        width: 50%;
+        margin: 0 auto;
+        text-align: left;
+      }
+      .confirmation-box h2 {
+        color: #4caf50;
+      }
+      .confirmation-box p {
+        font-size: 18px;
+        line-height: 1.6;
+      }
+      .button {
+        background-color: #4caf50;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 5px;
+        text-decoration: none;
+        margin: 10px;
+      }
+      .button:hover {
+        background-color: #45a049;
+      }
+    </style>
+  </head>
+  <body>
+    <h3 class="text-center mb-4">Booking Confirmation</h3>
+    <div class="confirmation-box">
+      <!-- Movie Fare -->
+      <div class="row">
+        <div class="col-md-6">
+          <p><strong>Movie Ticket Fare: ₹180</strong></p>
+        </div>
+      </div>
+
+      <!-- Parking Fare -->
+      <div class="row">
+        <div class="col-md-6">
+          <p>
+            <strong>Parking Fare: <span id="parking-fare"></span></strong>
+          </p>
+        </div>
+      </div>
+
+      <!-- Total Fare -->
+      <p>
+        <strong>Total Fare: <span id="total-fare"></span></strong>
+      </p>
+
+      <button class="button" onclick="window.location.href='payment.html'">
+        Proceed to Payment
+      </button>
+    </div>
+
+    <script>
+      // Retrieve data from sessionStorage and display it
+      const selectedMovie = sessionStorage.getItem("selectedMovie");
+      const selectedVehicle = sessionStorage.getItem("selectedVehicle");
+
+      // Check if the vehicle selection exists in sessionStorage
+      if (!selectedVehicle) {
+        alert("No vehicle type selected. Please go back and select a vehicle.");
+      }
+
+      // Set the base movie fare
+      const movieFare = 180;
+
+      // Determine parking fare based on the vehicle type
+      let parkingFare = 0;
+      if (selectedVehicle === "2-wheeler") {
+        parkingFare = 15;
+      } else if (selectedVehicle === "4-wheeler") {
+        parkingFare = 30;
+      } else {
+        parkingFare = 0; // Fallback case (shouldn't happen)
+      }
+
+      // Set the parking fare in the page
+      document.getElementById("parking-fare").innerText = `₹${parkingFare}`;
+
+      // Calculate the total fare (movie fare + parking fare)
+      const totalFare = movieFare + parkingFare;
+
+      // Create the total fare string with calculation (e.g., "180 + 15 = 195")
+      const totalFareString = `${movieFare} + ₹${parkingFare} = ₹${totalFare}`;
+
+      // Display the total fare calculation
+      document.getElementById("total-fare").innerText = totalFareString;
+
+      // Optional: Display the selected movie name if needed
+      if (selectedMovie) {
+        document.querySelector(".confirmation-box").insertAdjacentHTML(
+          "beforeend",
+          `<p><strong>Selected Movie: ${selectedMovie}</strong></p>`
+        );
+      }
+    </script>
+  </body>
+</html>

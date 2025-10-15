@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineBook - Feedback</title>
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Basic styling for header and footer */
+        .header, .footer {
+            background-color: #343a40;
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+        }
+        .footer p {
+            margin: 0;
+        }
+        /* Full-height layout for sticky footer */
+        body, html {
+            height: 100%;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        .content {
+            flex: 1;
+            padding: 20px;
+        }
+    </style>
+    <script>
+        // Function to handle form submission
+        function handleSubmit(event) {
+            event.preventDefault();  // Prevent the form from submitting traditionally
+
+            // Get the selected rating and feedback message
+            const rating = document.getElementById("rating").value;
+            const feedbackText = document.getElementById("feedbackText").value;
+
+            // Log feedback (replace this with your own submission logic)
+            console.log("Rating:", rating);
+            console.log("Feedback:", feedbackText);
+
+            alert("Thank you for your feedback!");
+
+            // Close all CineBook windows
+            window.open('', '_self', ''); // Clear reference to the current window
+            window.close(); // Attempt to close the window
+
+            // Note: window.close() will only work in certain conditions (e.g., if opened by script)
+        }
+    </script>
+</head>
+<body>
+    <!-- Header Section -->
+    <div class="header">
+        <h1>CineBook</h1>
+        <p>Your Trusted Movie Booking Platform</p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mt-5 content">
+        <h2>Feedback</h2>
+        <form onsubmit="handleSubmit(event)">
+            <div class="form-group">
+                <label>Rating:</label>
+                <select class="form-control" id="rating">
+                    <option>5 - Excellent</option>
+                    <option>4 - Good</option>
+                    <option>3 - Average</option>
+                    <option>2 - Poor</option>
+                    <option>1 - Terrible</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Feedback:</label>
+                <textarea class="form-control" rows="3" id="feedbackText"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Feedback</button>
+        </form>
+    </div>
+
+    <!-- Footer Section -->
+    <div class="footer">
+        <p>&copy; 2024 CineBook. All Rights Reserved.</p>
+        <p>Contact us at: support@cinebook.com</p>
+    </div>
+</body>
+</html>

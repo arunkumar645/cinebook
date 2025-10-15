@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome - CineBook</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background-image: url("https://springboard-cdn.appadvice.com/wp-content/appadvice-v2-media/2016/11/Netflix-background_860c8ece6b34fb4f43af02255ca8f225.jpg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+        background-color: #000;
+      }
+      .welcome-container {
+        max-width: 500px;
+        margin: 0 auto;
+        padding: 40px;
+        background-color: #000; /* Black background */
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        color: white; /* White text */
+      }
+      .form-control {
+        background-color: #333; /* Dark input fields */
+        color: #fff; /* White text in input fields */
+        border: 1px solid #fff; /* Dark border for inputs */
+      }
+      .form-control::placeholder {
+        color: #bbb; /* Lighter placeholder color */
+      }
+      .form-control:focus {
+        background-color: #444; /* Slightly lighter on focus */
+        border-color: #555; /* Change border color on focus */
+        box-shadow: none;
+      }
+      .btn-primary {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+      .container {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      h3 {
+        text-align: center;
+      }
+      .user-info {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+      .btn-danger {
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="welcome-container">
+        <h3>Welcome to CineBook</h3>
+        <div class="user-info">
+          <p>Hello, <strong id="usernameDisplay"></strong>!</p>
+        </div>
+        <div class="mb-3">
+          <button
+            class="btn btn-primary"
+            onclick="window.location.href='movie-selection.html'"
+          >
+            Book Movie Tickets
+          </button>
+        
+        </div>
+        <div class="text-center">
+          <button class="btn btn-danger" onclick="logout()">Logout</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Display the logged-in username dynamically
+      const username = localStorage.getItem("username"); // Assuming the username is saved in localStorage after login
+      document.getElementById("usernameDisplay").textContent = username;
+
+      // Logout function to clear session and redirect to login page
+      function logout() {
+        localStorage.removeItem("username"); // Clear stored username
+        window.location.href = "index.html"; // Redirect to login page
+      }
+    </script>
+  </body>
+</html>
